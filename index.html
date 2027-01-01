@@ -161,7 +161,11 @@ function filtered(){
 }
 
 function amapNav(p){
-  return `https://uri.amap.com/marker?location=${p.lng},${p.lat}&name=${encodeURIComponent(p.n)}&src=parking&coordinate=gaode&callnative=1`;
+  // 终点：经度,纬度,名称；起点若已定位则带上，否则交给高德 App 用当前定位
+  const to = `${p.lng},${p.lat},${encodeURIComponent(p.n)}`;
+  const from = state.userLoc ? `&from=${state.userLoc[0]},${state.userLoc[1]},${encodeURIComponent("我的位置")}` : "";
+  // navigation=路线规划/导航；callnative=1 优先唤起高德地图 App，未装则回退高德网页版
+  return `https://uri.amap.com/navigation?to=${to}${from}&mode=car&policy=1&coordinate=gaode&callnative=1&src=parking`;
 }
 
 function render(){
